@@ -31,7 +31,7 @@ drawSprite(ctx, coin, x, y, 4);   // 4배 확대. 픽셀이 뭉개지지 않습�
 
 "예쁘다"는 잴 수 없지만, 도트가 **어색해 보이는 이유**에는 대부분 이름이 붙어 있습니다. 도트 작가들이 오래전부터 정리해 온 실수 목록이고, 널리 읽히는 튜토리얼마다 같은 항목이 나옵니다. 이 저장소의 기준은 그 목록을 8~32픽셀짜리 게임 스프라이트에 맞게 옮긴 것입니다.
 
-기준은 두 부분입니다. 앞부분은 도구가 잽니다. 뒷부분은 눈으로 봐야 합니다.
+기준은 세 부분입니다. 첫째는 도구가 잽니다. 둘째는 눈으로 봐야 합니다. 셋째는 캐릭터용이고 둘 다 있습니다.
 
 **검사를 모두 통과해도 예쁘다는 뜻은 아닙니다.** 알려진 실수가 없다는 뜻이고, 그다음은 취향입니다.
 
@@ -83,12 +83,49 @@ drawSprite(ctx, coin, x, y, 4);   // 4배 확대. 픽셀이 뭉개지지 않습�
 
 실루엣 검사입니다. `render --silhouette`가 만듭니다.
 
+### 캐릭터: 귀엽고 호감 가는가
+
+캐릭터는 물건보다 할 일이 하나 더 있습니다. 살아 있어 보이고, 플레이어가 좋아해야 합니다. 얼굴이 왜 귀여워 보이는지는 연구된 주제이고, 스프라이트 크기에서는 비율 몇 가지로 정리됩니다.
+
+![같은 주인공, 두 가지 비율](docs/img/appeal.png)
+
+왼쪽은 사실적인 비율입니다. 머리가 작고, 눈이 한 픽셀이고 높이 붙었고, 머리가 네모납니다. 오른쪽은 머리가 키의 60%이고, 눈이 두 픽셀 높이로 머리 아래쪽에 넓게 놓였고, 모서리가 둥급니다. 검사기 점수는 50과 100입니다.
+
+스프라이트 파일에 `"characters": ["hero", "cat"]`처럼 이름을 적거나 `--character`를 붙이면 아래 검사가 추가됩니다. 모두 `CHECK`입니다. 악당은 일부러 어길 수 있습니다.
+
+| 규칙 | 기준 | 이유 | 출처 |
+| --- | --- | --- | --- |
+| `no-eyes` | 형태 안쪽에, 외곽선과 떨어진 눈이 있을 것 | 눈이 있어야 살아 있어 보입니다 | Disney |
+| `faint-eyes` | 눈이 얼굴에서 가장 어둡거나 가장 밝을 것 | 플레이어가 봐야 할 곳이 얼굴입니다 | Yu-2 |
+| `high-eyes` | 눈이 머리의 가운데 또는 그 아래에 있을 것 | 이마가 넓고 눈이 낮은 것이 아기 얼굴의 대표 특징입니다 | Lorenz, Glocker |
+| `tiny-eyes` | 머리에 자리가 있으면 눈이 한 픽셀보다 클 것 | 큰 눈은 아기 얼굴의 특징입니다 | Lorenz, Glocker |
+| `close-eyes` | 두 눈이 2픽셀 이상, 눈 너비 이상 떨어질 것 | 너무 붙으면 이 크기에서는 한 덩어리로 보입니다 | 자체 규칙 |
+| `small-head` | 머리가 키의 40% 이상. 절반(2등신)이 흔합니다 | 큰 머리는 아기 얼굴의 특징이고, 얼굴에 픽셀을 줄 유일한 방법입니다 | Lorenz, Glocker |
+| `boxy-head` | 머리가 사각형을 모서리까지 채우지 않을 것 | 둥근 형태는 친근하게, 네모는 튼튼하게, 뾰족한 형태는 위험하게 읽힙니다 | Lorenz, 캐릭터 디자인의 형태 언어 |
+
+호감도(appeal) 점수는 100에서 시작해 걸린 항목마다 깎입니다(눈 없음 40점, 나머지 10~20점). **특징의 개수를 센 것이지 매력을 판정한 것이 아닙니다.**
+
+눈으로 보는 것:
+
+1. **살아 있는가**: 그림이 나를 마주 보는가. 아니면 눈부터 고칩니다
+2. **형태가 역할을 말하는가**: 친구는 둥글게, 튼튼한 것은 네모나게, 위험한 것은 뾰족하게 (Disney, 형태 언어)
+3. **기억할 특징 하나**: 머리 삐침, 큰 귀, 목도리, 꼬리. 두 단어로 말할 수 있는가 (Yu-2)
+4. **거울이 아닐 것**: 하이라이트, 삐침, 기울기 중 무언가는 한쪽으로 치우쳤는가. 완벽한 대칭은 뻣뻣합니다 (Disney)
+5. **짧은 팔다리**: 짧고 굵은가 (Lorenz, Yu-2)
+6. **볼터치와 입**: 눈 아래 따뜻한 색 한두 픽셀. 그 이상은 노이즈입니다
+7. **주인공과 적의 실루엣이 다른가**
+
+![예시 캐릭터](docs/img/characters.png)
+
 ### 출처
 
 - **Yu-1**: Derek Yu, [Pixel Art Tutorial: Basics](https://www.derekyu.com/makegames/pixelart.html)
 - **Yu-2**: Derek Yu, [Pixel Art: Common Mistakes](https://www.derekyu.com/makegames/pixelart2.html)
 - **cure**: cure, [The Pixel Art Tutorial](https://pixeljoint.com/forum/forum_posts.asp?TID=11299) (Pixel Joint, 2010)
 - **saint11**: Pedro Medeiros, [Pixel Art Tutorials](https://saint11.art/blog/pixel-art-tutorials/)
+- **Lorenz**: Konrad Lorenz의 아기 도식(Kindchenschema, 1943). 큰 머리, 크고 낮게 놓인 눈, 둥근 얼굴이 귀엽게 보인다는 관찰
+- **Glocker**: Glocker 외, "Baby Schema in Infant Faces Induces Cuteness Perception and Motivation for Caretaking in Adults", Ethology, 2009. 위 관찰을 실험으로 잰 논문
+- **Disney**: Frank Thomas, Ollie Johnston, "The Illusion of Life"(1981)의 애니메이션 12원칙 중 appeal과 solid drawing
 - **Lospec**: [팔레트 목록](https://lospec.com/palette-list)과 [튜토리얼 모음](https://lospec.com/pixel-art-tutorials)
 
 규칙은 원문을 옮긴 것이 아니라 풀어 쓴 것입니다. "8색", "16색" 같은 수치는 원문의 숫자가 아니라 작은 게임 스프라이트에 맞춰 이 프로젝트가 정한 값입니다. 전체 기준은 [skills/jongem-pixel/reference/criteria.md](skills/jongem-pixel/reference/criteria.md)에 있습니다.
@@ -109,6 +146,7 @@ pnpm, yarn, bun도 같습니다. 빌드된 JavaScript와 타입이 들어 있어
 npx jongem-pixel check art.json --palette sweetie-16 --background '#333c57'
 npx jongem-pixel render art.json --out art.png --scale 8 --background '#333c57'
 npx jongem-pixel render art.json --out shape.png --silhouette
+npx jongem-pixel check art.json --character      # 캐릭터 검사 추가
 ```
 
 ```
@@ -119,7 +157,7 @@ ball-noisy: score 85, 10x10, 6 colors, outline full, light top-left
   FIX   stray-pixels: 9 single pixels stand alone in their color. ... (at 4,2 3,3 7,3 2,4 5,4 3,5)
 ```
 
-`FIX`가 남아 있으면 종료 코드가 1입니다. 파일 하나에 스프라이트 여러 개(`sprites`)나 애니메이션(`frames`)을 넣으면 서로 비교하는 검사도 함께 돕니다. 코드에서는 `critique(sprite, options)`, `critiqueSet`, `critiqueFrames`입니다.
+`FIX`가 남아 있으면 종료 코드가 1입니다. 파일 하나에 스프라이트 여러 개(`sprites`)나 애니메이션(`frames`)을 넣으면 서로 비교하는 검사도 함께 돕니다. 코드에서는 `critique(sprite, options)`, `critiqueSet`, `critiqueFrames`, `critiqueCharacter`입니다.
 
 브라우저에서 고치면서 보려면:
 
@@ -191,6 +229,7 @@ Claude Code에서는 [jongem-skills](https://github.com/diominor/jongem-skills) 
 ## 한계
 
 - 검사기는 알려진 실수를 걸러 낼 뿐입니다. 밴딩과 곡선의 계단은 못 잡고, 매력이 있는지는 판단하지 못합니다.
+- 호감도 점수는 눈, 머리 비율, 둥근 정도만 봅니다. 옆모습이나 눈이 하나인 캐릭터, 눈이 외곽선에 붙은 캐릭터는 제대로 재지 못합니다.
 - `pillow-shading`과 빛 방향 판정은 밝기 분포로 추정합니다. 일부러 가운데가 빛나는 물체(전구, 불꽃)는 `FIX`로 잘못 잡힐 수 있습니다.
 - 생성기는 좌우 대칭 틀 세 가지뿐입니다.
 - 32픽셀을 넘는 섬세한 그림은 Piskel이나 Aseprite 같은 편집기로 그리는 편이 낫습니다.

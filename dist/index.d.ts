@@ -1,4 +1,6 @@
 export { colorDistance, hueSaturation, luminance, normalizeColor } from './color.ts';
+export type { CharacterCritique } from './character.ts';
+export { critiqueCharacter } from './character.ts';
 export type { Critique, CritiqueOptions, Finding, Level, OutlineStyle } from './critique.ts';
 export { critique, critiqueFrames, critiqueSet } from './critique.ts';
 export { drawSprite } from './draw.ts';

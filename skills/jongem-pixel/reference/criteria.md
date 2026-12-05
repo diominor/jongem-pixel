@@ -2,7 +2,7 @@
 
 "Pretty" is not measurable, but most of what makes pixel art look wrong has a name. Pixel artists have written these mistakes down, and the same list turns up in every well-known tutorial. This file is that list, turned into a standard for sprites of roughly 8 to 32 pixels.
 
-It has two parts. The first is checked by `jongem-pixel check`. The second needs eyes: yours on the rendered PNG, then a person's.
+It has three parts. The first is checked by `jongem-pixel check`. The second needs eyes: yours on the rendered PNG, then a person's. The third is for characters, and has both.
 
 Passing every check does not make a sprite beautiful. It means the known mistakes are gone, and what is left is taste.
 
@@ -14,6 +14,9 @@ Passing every check does not make a sprite beautiful. It means the known mistake
 - **saint11**: Pedro Medeiros, pixel art tutorial series (saint11.art/blog/pixel-art-tutorials)
 - **Lospec**: the palette list and tutorial index at lospec.com
 - **psg**: zfedoran/pixel-sprite-generator, for the mask-and-mirror generator
+- **Lorenz**: Konrad Lorenz's "baby schema" (Kindchenschema, 1943): the features that make a face read as cute
+- **Glocker**: Glocker et al., "Baby Schema in Infant Faces Induces Cuteness Perception and Motivation for Caretaking in Adults", Ethology, 2009, which measured it
+- **Disney**: Frank Thomas and Ollie Johnston, "The Illusion of Life" (1981): "appeal" and "solid drawing", two of the twelve principles of animation
 
 The rules are paraphrased. Thresholds such as "8 colors" are this project's choice for small game sprites, not numbers from the sources.
 
@@ -31,7 +34,7 @@ The rules are paraphrased. Thresholds such as "8 colors" are this project's choi
 | `broken-outline` | The outline goes all the way round, or there is none. | A line that stops in places looks unfinished. A gap is fine when it is on the lit side on purpose. | Yu-1 (selective outlining), cure (sel-out) |
 | `thick-outline` | The outline is one pixel wide, with corners that step by one. | Doubled corners make a line look lumpy. | Yu-1 (reduce lines to one pixel) |
 | `pillow-shading` | Shading does not get lighter toward the middle from every side. | That ignores the light and flattens the form. | Yu-2, cure |
-| `light-from-below` | The light side is the top. | Light from above reads as natural. | Yu-2 (light source), saint11 (shading) |
+| `light-from-below` | The light side is the top. Read at the rim, so dark hair over a pale face does not count. | Light from above reads as natural. | Yu-2 (light source), saint11 (shading) |
 | `set-light` | Every sprite in the game is lit from the same side. | Mixed light makes sprites look pasted in from different games. | saint11 |
 | `set-outline` | Every sprite uses the same outline rule. | Same reason. | saint11 (outlines) |
 | `heavy-dither` | Little or no checkerboard dithering. | On a small sprite it turns into texture and noise. | Yu-1, cure (use sparingly) |
@@ -57,6 +60,34 @@ Render the sprite (`jongem-pixel render`), open the PNG, and answer each questio
 9. **Focus.** Is the most contrast where the player should look: the face, the dangerous part, the thing to collect?
 10. **Character.** Is it stiff and grid-shaped, or does it have a lean, a curve, a feature of its own? (Yu-2, "cardboard designs")
 11. **Family.** Next to the other sprites of the game, does it share their palette, outline, light, and level of detail?
+
+## Part 3: characters
+
+A character has one more job than an object: the player should like it, or at least read it as alive. What makes a face appealing has been studied, and at sprite size it comes down to a few proportions.
+
+Mark a sprite as a character with `--character`, or list its name under `"characters"` in the sprite file. `check` then prints an appeal number and these findings. They are all `CHECK`: a villain may break them on purpose.
+
+| Rule name | The standard | Why | Source |
+| --- | --- | --- | --- |
+| `no-eyes` | There are eyes inside the shape, clear of the outline. | Eyes are what make a shape read as alive. | Disney (appeal) |
+| `faint-eyes` | The eyes are the darkest or the brightest thing in the face. | The face is where the player should look. | Yu-2 (readability) |
+| `high-eyes` | The eyes sit at the middle of the head or below. | A large forehead with low eyes is the main cue of the baby schema. | Lorenz, Glocker |
+| `tiny-eyes` | Each eye is more than one pixel when the head has room. | Large eyes are a baby schema cue. | Lorenz, Glocker |
+| `close-eyes` | The eyes are at least two pixels and one eye-width apart. | Eyes that sit too close merge into one mark at this size. | project rule |
+| `small-head` | The head is 40% of the height or more. Half is common ("two heads tall"). | A large head is a baby schema cue, and it is the only way to give a face enough pixels. | Lorenz, Glocker |
+| `boxy-head` | The head does not fill its box corner to corner. | Round shapes read as friendly, square as sturdy, pointed as dangerous. | Lorenz (round features), shape language in character design |
+
+The appeal number starts at 100 and loses points for each finding (40 for no eyes, 10 to 20 for the others). It counts features. It does not know whether the character has charm.
+
+By eye, on the rendered PNG:
+
+1. **Alive.** Does it look back at you? If not, fix the eyes first.
+2. **Shape says role.** Round for the friendly, square for the sturdy, pointed for the dangerous. Does the main shape match what this character does in the game? (Disney, shape language)
+3. **One feature to remember.** A hair tuft, big ears, a scarf, a tail. Can you name it in two words? (Yu-2, "cardboard designs")
+4. **Not a mirror.** Is something off-center: the highlight, a tuft, a tilt? Perfect symmetry looks stiff. (Disney, "solid drawing" warns against twins)
+5. **Short limbs.** Are arms and legs short and thick? Long thin limbs lose the cute read and break the chunky pixels rule. (Lorenz, Yu-2)
+6. **Blush, cheeks, a mouth.** One or two pixels of warm color under the eyes adds warmth. More than that is noise.
+7. **Hero and enemy differ in silhouette.** Can the player tell them apart as flat shapes?
 
 ## Sizes that work
 

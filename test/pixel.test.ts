@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   critique,
+  critiqueCharacter,
   critiqueFrames,
   critiqueSet,
   encodePng,
@@ -150,4 +151,49 @@ test('generated sprites are repeatable, symmetric, and free of known mistakes', 
     }
   }
   assert.notDeepEqual(generateSprite({ seed: 1 }), generateSprite({ seed: 2 }));
+});
+
+test('the example characters have every appeal feature, and keep the base checks clean', () => {
+  const cast = load('characters.json');
+  for (const [name, one] of Object.entries(cast)) {
+    assert.deepEqual(critique(one, { palette: palette('sweetie-16') }).findings, [], name);
+    const face = critiqueCharacter(one);
+    assert.deepEqual(face.findings, [], name);
+    assert.equal(face.appeal, 100, name);
+    assert.equal(face.facts.eyes, 'pair', name);
+  }
+  assert.deepEqual(critiqueSet(cast), []);
+});
+
+test('a stiff character is told what is missing', () => {
+  const pair = load('appeal.json');
+  const stiff = critiqueCharacter(pair['hero-stiff'] as Sprite);
+  assert.deepEqual(stiff.findings.map((f) => f.rule), ['high-eyes', 'tiny-eyes', 'small-head', 'boxy-head']);
+  assert.equal(stiff.appeal, 50);
+  assert.equal(critiqueCharacter(pair['hero-cute'] as Sprite).appeal, 100);
+});
+
+test('eyes: none, faint, and too close', () => {
+  const K = { ...C, g: '#38b764', l: '#a7f070' };
+  const eyeRules = (eyes: string) =>
+    critiqueCharacter(sprite(['.kkkkkkkk.', 'kggggggggk', 'kggggggggk', eyes, eyes, 'kggggggggk', '.kkkkkkkk.'], K))
+      .findings.map((f) => f.rule)
+      .filter((rule) => rule !== 'boxy-head');
+  assert.deepEqual(eyeRules('kggggggggk'), ['no-eyes']);
+  assert.deepEqual(eyeRules('kgkggggkgk'), []);
+  assert.deepEqual(eyeRules('kggkgkgggk'), ['close-eyes']);
+  assert.deepEqual(eyeRules('kglgggglgk'), ['faint-eyes']);
+});
+
+test('dark hair over a pale face is not light from below', () => {
+  const hero = load('characters.json').hero as Sprite;
+  assert.equal(critique(hero).facts.light, 'top-left');
+});
+
+test('generated creatures have low, clear eyes', () => {
+  for (let seed = 1; seed <= 25; seed += 1) {
+    const face = critiqueCharacter(generateSprite({ kind: 'creature', seed }));
+    assert.equal(face.facts.eyes, 'pair', `seed ${seed}`);
+    assert.ok(!face.findings.some((f) => ['high-eyes', 'tiny-eyes', 'faint-eyes', 'close-eyes'].includes(f.rule)), `seed ${seed}`);
+  }
 });

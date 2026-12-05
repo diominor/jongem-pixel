@@ -44,3 +44,4 @@ export declare function critiqueFrames(frames: readonly Sprite[]): Finding[];
 export declare function critiqueSet(sprites: Record<string, Sprite>, options?: {
     maxColors?: number;
 }): Finding[];
+/** For each visible pixel, how many steps it is from the nearest transparent one. */

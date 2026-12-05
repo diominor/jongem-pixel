@@ -133,11 +133,55 @@ export function critique(sprite, options = {}) {
     }
     // Shading. Light comes from one side. Shading that follows the outline inward on every
     // side ("pillow shading") flattens the form.
-    const inside = opaque.filter(([x, y]) => facts.outline !== 'full' || pixelAt(sprite, x, y) !== darkest);
+    //
+    // The evidence is read at the rim: where the pixel next to the outline is darker than the
+    // one behind it there is a shadow, and where it is lighter, a highlight. Reading the rim
+    // keeps materials apart, so dark hair above a pale face is not taken for light from below.
+    const isInside = (x, y) => {
+        const index = pixelAt(sprite, x, y);
+        return index !== 0 && !(facts.outline === 'full' && index === darkest);
+    };
+    const inside = opaque.filter(([x, y]) => isInside(x, y));
     const shades = new Set(inside.map(([x, y]) => pixelAt(sprite, x, y)));
     if (shades.size >= 2 && inside.length >= 12) {
-        const depth = depthMap(sprite);
-        const lums = inside.map(([x, y]) => luminance(colorOf(pixelAt(sprite, x, y))));
+        const lum = (x, y) => luminance(colorOf(pixelAt(sprite, x, y)));
+        let vx = 0;
+        let vy = 0;
+        let evidence = 0;
+        let rim = 0;
+        // Per side (top, bottom, left, right): rim pixels, and how many are darker than behind.
+        const sides = [0, 0, 0, 0];
+        const dark = [0, 0, 0, 0];
+        for (const [x, y] of inside) {
+            let nx = 0;
+            let ny = 0;
+            for (const [dx, dy] of NEAR) {
+                if (!isInside(x + dx, y + dy)) {
+                    nx += dx;
+                    ny += dy;
+                }
+            }
+            nx = Math.sign(nx);
+            ny = Math.sign(ny);
+            if ((nx === 0 && ny === 0) || !isInside(x - nx, y - ny))
+                continue;
+            const step = lum(x, y) - lum(x - nx, y - ny);
+            const length = Math.hypot(nx, ny);
+            vx += (nx / length) * step;
+            vy += (ny / length) * step;
+            evidence += Math.abs(step);
+            rim += 1;
+            for (const side of [ny < 0 ? 0 : -1, ny > 0 ? 1 : -1, nx < 0 ? 2 : -1, nx > 0 ? 3 : -1]) {
+                if (side === -1)
+                    continue;
+                sides[side] = sides[side] + 1;
+                if (step < -0.02)
+                    dark[side] = dark[side] + 1;
+            }
+        }
+        // Where the light pixels sit as a whole. Dark hair over a pale face pulls this downward,
+        // so the rim gets the last word on top or bottom.
+        const lums = inside.map(([x, y]) => lum(x, y));
         const low = Math.min(...lums);
         let weight = 0;
         let lx = 0;
@@ -154,14 +198,17 @@ export function critique(sprite, options = {}) {
         });
         const offsetX = (lx / weight - cx / inside.length) / width;
         const offsetY = (ly / weight - cy / inside.length) / height;
-        const lean = Math.hypot(offsetX, offsetY);
-        const depths = inside.map(([x, y]) => depth[y * width + x]);
-        const follows = correlation(depths, lums);
-        if (lean < 0.03)
+        const rimSpeaks = rim > 0 && evidence / rim >= 0.01 && Math.hypot(vx, vy) / evidence >= 0.2;
+        if (Math.hypot(offsetX, offsetY) < 0.03 && !rimSpeaks) {
             facts.light = 'centered';
-        else
-            facts.light = `${offsetY <= 0 ? 'top' : 'bottom'}-${offsetX <= 0 ? 'left' : 'right'}`;
-        if (shades.size >= 3 && lean < 0.04 && follows > 0.55) {
+        }
+        else {
+            const below = rimSpeaks ? vy > 0.25 * Math.hypot(vx, vy) : offsetY > 0.01;
+            const right = Math.abs(offsetX) >= 0.01 || !rimSpeaks ? offsetX > 0 : vx > 0;
+            facts.light = `${below ? 'bottom' : 'top'}-${right ? 'right' : 'left'}`;
+        }
+        const ringed = sides.every((count, side) => count >= 2 && dark[side] / count >= 0.6);
+        if (shades.size >= 3 && ringed) {
             findings.push({
                 rule: 'pillow-shading',
                 level: 'fix',
@@ -338,44 +385,3 @@ function thinRuns(sprite) {
     return starts;
 }
 /** For each visible pixel, how many steps it is from the nearest transparent one. */
-function depthMap(sprite) {
-    const depth = new Uint16Array(sprite.width * sprite.height);
-    let frontier = [];
-    for (let y = 0; y < sprite.height; y += 1) {
-        for (let x = 0; x < sprite.width; x += 1) {
-            if (pixelAt(sprite, x, y) !== 0 && NEAR.some(([dx, dy]) => pixelAt(sprite, x + dx, y + dy) === 0)) {
-                depth[y * sprite.width + x] = 1;
-                frontier.push([x, y]);
-            }
-        }
-    }
-    while (frontier.length > 0) {
-        const next = [];
-        for (const [x, y] of frontier) {
-            for (const [dx, dy] of NEAR) {
-                const nx = x + dx;
-                const ny = y + dy;
-                if (pixelAt(sprite, nx, ny) === 0 || depth[ny * sprite.width + nx])
-                    continue;
-                depth[ny * sprite.width + nx] = depth[y * sprite.width + x] + 1;
-                next.push([nx, ny]);
-            }
-        }
-        frontier = next;
-    }
-    return depth;
-}
-function correlation(a, b) {
-    const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
-    const ma = mean(a);
-    const mb = mean(b);
-    let top = 0;
-    let da = 0;
-    let db = 0;
-    for (let i = 0; i < a.length; i += 1) {
-        top += (a[i] - ma) * (b[i] - mb);
-        da += (a[i] - ma) ** 2;
-        db += (b[i] - mb) ** 2;
-    }
-    return da === 0 || db === 0 ? 0 : top / Math.sqrt(da * db);
-}

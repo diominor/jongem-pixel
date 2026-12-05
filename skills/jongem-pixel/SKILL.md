@@ -65,6 +65,16 @@ How to draw one, in this order:
 5. **Highlight.** The lighter shade where the light hits (top and left). One or two white pixels as a glint on anything shiny.
 6. **Stop.** Three shades per material is enough. More detail at this size is noise.
 
+**A character** (anything with a face) follows Part 3 of the criteria on top of this:
+
+- Head near half the height. A body of four or five rows is enough.
+- Eyes two pixels tall, in the lower half of the head, two or more pixels apart, in the darkest color, not touching the outline.
+- Round the head: cut the corners.
+- One feature to remember (a tuft, ears, a scarf), and something off-center.
+- Short thick limbs. A pixel or two of blush under the eyes.
+
+List characters in the file so they get the extra checks: `"characters": ["hero", "cat"]`.
+
 For enemies, pickups, and placeholders, a generated sprite may do: `npx jongem-pixel generate --kind creature --seed 3` (kinds: `ship`, `creature`, `robot`). It prints the same text, which you can then edit.
 
 ## 4. Check, look, fix, repeat
@@ -75,8 +85,9 @@ npx jongem-pixel render art.json --out art.png --scale 8 --background '#333c57'
 npx jongem-pixel render art.json --out shape.png --silhouette --background '#333c57'
 ```
 
+- For characters, `check` also prints `character: appeal N, eyes ..., head ...% of height`. Aim for 100 on anything meant to be liked. A villain may keep a finding on purpose: say which.
 - Fix every `FIX`. For each `CHECK`, look at the picture and decide. Say which ones you kept and why.
-- Open `art.png` and go through Part 2 of the criteria: silhouette, one light, form, banding, jaggies, focus, family.
+- Open `art.png` and go through Part 2 of the criteria: silhouette, one light, form, banding, jaggies, focus, family. For characters, also the eye questions in Part 3: alive, shape says role, one feature to remember.
 - Change the text and run all three again. Two or three rounds is normal.
 
 `check` exits 1 while a `FIX` remains.
@@ -114,4 +125,4 @@ drawSprite(ctx, coin, x, y, 4);
 
 ## 6. Hand over
 
-Run the project's typecheck, tests, and playtest, and open the playtest screenshots: the sprites must be visible and sharp in the real game. Report the check score per sprite, the `CHECK` findings you kept, and attach or name the rendered PNG. The checks remove known mistakes. Whether it is charming is for the person to say.
+Run the project's typecheck, tests, and playtest, and open the playtest screenshots: the sprites must be visible and sharp in the real game. Report the check score per sprite, the appeal number per character, the `CHECK` findings you kept, and attach or name the rendered PNG. The checks remove known mistakes. Whether it is charming is for the person to say.

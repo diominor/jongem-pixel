@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
+import { critiqueCharacter } from './character.ts';
 import { critique, critiqueFrames, critiqueSet, type Finding } from './critique.ts';
 import { generateSprite, isSpriteKind, SPRITE_KINDS } from './generate.ts';
 import { isPaletteName, PALETTE_NAMES, palette } from './palettes.ts';
@@ -10,7 +11,7 @@ import { silhouette, type Sprite, type SpriteText, sprite, spriteText, toRGBA } 
 const usage = `jongem-pixel: pixel art sprites as text, with a check for known mistakes
 
   jongem-pixel palettes
-  jongem-pixel check <file.json> [--palette name] [--background #rrggbb]
+  jongem-pixel check <file.json> [--palette name] [--background #rrggbb] [--character]
   jongem-pixel render <file.json> --out file.png [--scale n] [--background #rrggbb] [--silhouette]
   jongem-pixel generate [--kind name] [--seed n] [--palette name] [--out file.png] [--scale n]
 
@@ -18,6 +19,8 @@ const usage = `jongem-pixel: pixel art sprites as text, with a check for known m
   It may also hold several: { "colors": {...}, "sprites": { "coin": [rows], "key": [rows] } }
   or an animation:          { "colors": {...}, "frames": [[rows], [rows]] }
   render lays several sprites side by side. check also compares them with each other.
+  Characters get extra checks for appeal (eyes, head size, round shapes): pass --character,
+  or list their names in the file as "characters": ["hero", "cat"].
   generate prints the sprite as JSON unless --out is given.`;
 
 const args = process.argv.slice(2);
@@ -35,20 +38,22 @@ function fail(message: string): never {
 interface SpriteFile extends Partial<SpriteText> {
   sprites?: Record<string, string[]>;
   frames?: string[][];
+  characters?: string[];
 }
 
-function load(file: string | undefined): { named: Record<string, Sprite>; frames: boolean } {
+function load(file: string | undefined): { named: Record<string, Sprite>; frames: boolean; characters: string[] } {
   if (!file || file.startsWith('--')) fail(usage);
   try {
     const data = JSON.parse(readFileSync(file, 'utf8')) as SpriteFile;
     const colors = data.colors ?? {};
+    const characters = data.characters ?? [];
     if (data.frames) {
-      return { named: Object.fromEntries(data.frames.map((rows, i) => [`frame ${i + 1}`, sprite(rows, colors)])), frames: true };
+      return { named: Object.fromEntries(data.frames.map((rows, i) => [`frame ${i + 1}`, sprite(rows, colors)])), frames: true, characters };
     }
     if (data.sprites) {
-      return { named: Object.fromEntries(Object.entries(data.sprites).map(([name, rows]) => [name, sprite(rows, colors)])), frames: false };
+      return { named: Object.fromEntries(Object.entries(data.sprites).map(([name, rows]) => [name, sprite(rows, colors)])), frames: false, characters };
     }
-    return { named: { sprite: sprite(data.rows ?? [], colors) }, frames: false };
+    return { named: { sprite: sprite(data.rows ?? [], colors) }, frames: false, characters };
   } catch (error) {
     fail(`cannot read ${file}: ${error instanceof Error ? error.message : error}`);
   }
@@ -97,7 +102,7 @@ function sheet(sprites: Sprite[], scale: number, background: string | undefined)
 if (command === 'palettes') {
   for (const name of PALETTE_NAMES) console.log(`${name}: ${palette(name).join(' ')}`);
 } else if (command === 'check') {
-  const { named, frames } = load(args[1]);
+  const { named, frames, characters } = load(args[1]);
   const options = { palette: paletteOption(), background: flag('--background') };
   let fixes = 0;
   for (const [name, one] of Object.entries(named)) {
@@ -105,6 +110,12 @@ if (command === 'palettes') {
     fixes += result.findings.filter((finding) => finding.level === 'fix').length;
     console.log(`${name}: score ${result.score}, ${result.facts.size}, ${result.facts.colors} colors, outline ${result.facts.outline}, light ${result.facts.light}`);
     for (const finding of result.findings) console.log(line(finding));
+    if (args.includes('--character') || characters.includes(name)) {
+      const face = critiqueCharacter(one);
+      const eyes = face.facts.eyeHeight === null ? '' : `, ${Math.round(face.facts.eyeHeight * 100)}% down the head`;
+      console.log(`  character: appeal ${face.appeal}, eyes ${face.facts.eyes}${eyes}, head ${Math.round(face.facts.headShare * 100)}% of height, ${face.facts.shape}`);
+      for (const finding of face.findings) console.log(line(finding));
+    }
   }
   const together = frames ? critiqueFrames(Object.values(named)) : Object.keys(named).length > 1 ? critiqueSet(named) : [];
   if (together.length > 0) console.log(frames ? 'across frames:' : 'across the set:');

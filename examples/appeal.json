@@ -1,0 +1,53 @@
+{
+  "colors": {
+    "k": "#1a1c2c",
+    "p": "#5d275d",
+    "r": "#b13e53",
+    "o": "#ef7d57",
+    "y": "#ffcd75",
+    "n": "#29366f",
+    "b": "#3b5dc9",
+    "s": "#41a6f6"
+  },
+  "characters": [
+    "hero-stiff",
+    "hero-cute"
+  ],
+  "sprites": {
+    "hero-stiff": [
+      ".kkkkkkkk.",
+      ".krrrrrrk.",
+      ".kykyykyk.",
+      ".kyyyyyyk.",
+      ".kyyyyyyk.",
+      ".kkyyyykk.",
+      "..kbbbbk..",
+      ".kkbbbbkk.",
+      "kykbbbbkyk",
+      "kykbbbbkyk",
+      "kkkbbbbkkk",
+      "..kbbbbk..",
+      "..kbkkbk..",
+      "..kbkkbk..",
+      "..kbkkbk..",
+      "..kkkkkk.."
+    ],
+    "hero-cute": [
+      "...kkkkkk...",
+      "..kooorrrk..",
+      ".koorrrrrrk.",
+      "korrrrrrrrpk",
+      "krryyyyyyrpk",
+      "kyyykyykyyok",
+      "kyyykyykyyok",
+      "kyyoyyyyoyok",
+      ".kyyyyyyyok.",
+      "..kkyyyykk..",
+      ".kkksbbnkkk.",
+      "kyyksbbnkyyk",
+      ".kkkbbbnkkk.",
+      "...kbkknk...",
+      "...kkkkkk..."
+    ]
+  }
+}

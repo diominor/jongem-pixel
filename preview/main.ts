@@ -1,6 +1,7 @@
 import pickups from '../examples/pickups.json';
 import {
   critique,
+  critiqueCharacter,
   drawSprite,
   generateSprite,
   PALETTE_NAMES,
@@ -49,7 +50,13 @@ function update(): void {
   const result = critique(one, { palette: palette(paletteSelect.value as PaletteName), background: background.value });
   $('facts').textContent =
     `score ${result.score} · ${result.facts.size} · ${result.facts.colors} colors · outline ${result.facts.outline} · light ${result.facts.light}`;
-  for (const finding of result.findings) {
+  const all = [...result.findings];
+  if ($<HTMLInputElement>('character').checked) {
+    const face = critiqueCharacter(one);
+    $('facts').textContent += ` · appeal ${face.appeal} · eyes ${face.facts.eyes} · head ${Math.round(face.facts.headShare * 100)}% of height`;
+    all.push(...face.findings);
+  }
+  for (const finding of all) {
     const line = document.createElement('p');
     line.className = `finding ${finding.level}`;
     const level = document.createElement('b');
@@ -57,7 +64,7 @@ function update(): void {
     line.append(level, ` ${finding.rule}: ${finding.message}`);
     findings.append(line);
   }
-  if (result.findings.length === 0) {
+  if (all.length === 0) {
     const line = document.createElement('p');
     line.className = 'finding';
     line.textContent = 'No known mistakes. Now look at it: is it clear, and does it have character?';
@@ -92,5 +99,6 @@ $('generate').addEventListener('click', () => {
 });
 text.addEventListener('input', update);
 background.addEventListener('input', update);
+$('character').addEventListener('change', update);
 paletteSelect.addEventListener('change', update);
 ($('examples').firstElementChild as HTMLButtonElement).click();

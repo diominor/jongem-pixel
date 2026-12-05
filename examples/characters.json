@@ -1,0 +1,66 @@
+{
+  "colors": {
+    "k": "#1a1c2c",
+    "p": "#5d275d",
+    "r": "#b13e53",
+    "o": "#ef7d57",
+    "y": "#ffcd75",
+    "n": "#29366f",
+    "b": "#3b5dc9",
+    "s": "#41a6f6",
+    "w": "#f4f4f4",
+    "h": "#94b0c2"
+  },
+  "characters": [
+    "hero",
+    "cat",
+    "ghost"
+  ],
+  "sprites": {
+    "hero": [
+      "...kkkkkk...",
+      "..kooorrrk..",
+      ".koorrrrrrk.",
+      "korrrrrrrrpk",
+      "krryyyyyyrpk",
+      "kyyykyykyyok",
+      "kyyykyykyyok",
+      "kyyoyyyyoyok",
+      ".kyyyyyyyok.",
+      "..kkyyyykk..",
+      ".kkksbbnkkk.",
+      "kyyksbbnkyyk",
+      ".kkkbbbnkkk.",
+      "...kbkknk...",
+      "...kkkkkk..."
+    ],
+    "cat": [
+      ".kk.......kk.",
+      "kyok.....kyok",
+      "kyookkkkkoook",
+      "kyooooooooook",
+      "koooooooooork",
+      "kookoooookork",
+      "kookoooookork",
+      "koooooroooork",
+      "kooowwwwwoork",
+      ".kowwwwwwwrk.",
+      "..kkrrrrrkk..",
+      "....kkkkk...."
+    ],
+    "ghost": [
+      "...kkkkk...",
+      "..kwwwwwk..",
+      ".kwwwwwwhk.",
+      "kwwwwwwwwhk",
+      "kwwwwwwwwhk",
+      "kwwkwwkwwhk",
+      "kwwkwwkwwhk",
+      "kwwwwwwwwhk",
+      "kwwwwwwwhhk",
+      "kwwwwwwhhhk",
+      "kwwkwwhkwhk",
+      ".kk.kkk.kk."
+    ]
+  }
+}

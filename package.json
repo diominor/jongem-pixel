@@ -1,6 +1,6 @@
 {
   "name": "jongem-pixel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pixel art sprites as text, with a checker for the mistakes pixel artists have named. Drawn on canvas: no image files, no dependencies.",
   "license": "MIT",
   "author": "diominor",
