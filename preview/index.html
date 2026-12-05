@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jongem-pixel preview</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>jongem-pixel</h1>
+      <p class="lede">Edit the text below. The picture and the checks update as you type.</p>
+
+      <section>
+        <h2>Start from</h2>
+        <div id="examples" class="buttons"></div>
+        <div class="row">
+          <label>Kind <select id="kind"></select></label>
+          <label>Seed <input id="seed" type="number" min="1" value="1" /></label>
+          <label>Palette <select id="palette"></select></label>
+          <button id="generate" type="button">Generate</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Picture</h2>
+        <canvas id="stage" width="720" height="160"></canvas>
+        <p id="facts" class="hint"></p>
+        <div id="findings"></div>
+      </section>
+
+      <section>
+        <h2>Sprite as text</h2>
+        <textarea id="text" spellcheck="false" aria-label="Sprite as JSON"></textarea>
+        <label>Background <input id="background" type="color" value="#333c57" /></label>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

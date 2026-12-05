@@ -1,0 +1,83 @@
+{
+  "colors": {
+    "k": "#1a1c2c", "p": "#5d275d", "r": "#b13e53", "o": "#ef7d57", "y": "#ffcd75",
+    "l": "#a7f070", "g": "#38b764", "t": "#257179", "b": "#3b5dc9", "s": "#41a6f6",
+    "c": "#73eff7", "w": "#f4f4f4", "h": "#94b0c2"
+  },
+  "sprites": {
+    "heart": [
+      "..kk...kk..",
+      ".kook.krrk.",
+      "kowrrkrrrpk",
+      "korrrrrrrpk",
+      "krrrrrrrrpk",
+      ".krrrrrrpk.",
+      "..krrrrpk..",
+      "...krrpk...",
+      "....kpk....",
+      ".....k....."
+    ],
+    "coin": [
+      "...kkkk...",
+      ".kkyyyykk.",
+      ".kywyyyok.",
+      "kywyooyyok",
+      "kyyyoyyyok",
+      "kyyyoyyyok",
+      "kyyyooyyok",
+      ".kyyyyook.",
+      ".kkooookk.",
+      "...kkkk..."
+    ],
+    "gem": [
+      "..kkkkkk..",
+      ".kcccsssk.",
+      "kcwcsssbbk",
+      "kccsssbbbk",
+      ".kcsssbbk.",
+      ".kssssbbk.",
+      "..kssbbk..",
+      "..kssbbk..",
+      "...ksbk...",
+      "....kk...."
+    ],
+    "star": [
+      ".....k.....",
+      "....kyk....",
+      "....kyk....",
+      "kkkkyyykkkk",
+      "kywyyyyyyok",
+      ".kyyyyyyok.",
+      "..kyyyyok..",
+      "..kyyyyok..",
+      ".kyyykyyok.",
+      ".kyok.kook.",
+      ".kkk...kkk."
+    ],
+    "potion": [
+      "..kkkkk..",
+      "..koook..",
+      "...khk...",
+      "...khk...",
+      "..kwhhk..",
+      ".kwhhhhk.",
+      "kwhhhhhhk",
+      "krrrrrrpk",
+      "kroorrrpk",
+      "krrrrrppk",
+      ".krrrppk.",
+      "..kkkkk.."
+    ],
+    "slime": [
+      "....kkkk....",
+      "..kkllllkk..",
+      ".kllggggggk.",
+      ".klgggggggk.",
+      "klggkgggkggk",
+      "klggkgggkgtk",
+      "kgggggggggtk",
+      "kggggggggttk",
+      ".kkkkkkkkkk."
+    ]
+  }
+}

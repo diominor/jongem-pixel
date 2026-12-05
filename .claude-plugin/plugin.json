@@ -1,0 +1,13 @@
+{
+  "name": "jongem-pixel",
+  "version": "0.1.0",
+  "description": "Make pixel art sprites for a web game as text drawn on canvas, and check them against a written quality standard. No image files, no dependencies.",
+  "author": {
+    "name": "diominor",
+    "url": "https://github.com/diominor"
+  },
+  "homepage": "https://github.com/diominor/jongem-pixel",
+  "repository": "https://github.com/diominor/jongem-pixel",
+  "license": "MIT",
+  "keywords": ["game", "pixel-art", "sprites", "canvas"]
+}

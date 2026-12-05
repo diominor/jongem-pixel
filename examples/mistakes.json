@@ -1,0 +1,64 @@
+{
+  "colors": {
+    "k": "#1a1c2c",
+    "p": "#5d275d",
+    "r": "#b13e53",
+    "o": "#ef7d57",
+    "y": "#ffcd75",
+    "g": "#38b764",
+    "l": "#a7f070",
+    "w": "#f4f4f4",
+    "R": "#b8405a",
+    "b": "#3b5dc9"
+  },
+  "sprites": {
+    "ball-pillow": [
+      "...kkkk...",
+      ".kkppppkk.",
+      ".kprrrrpk.",
+      "kproooorpk",
+      "kproyyorpk",
+      "kproyyorpk",
+      "kproooorpk",
+      ".kprrrrpk.",
+      ".kkppppkk.",
+      "...kkkk..."
+    ],
+    "ball-lit": [
+      "...kkkk...",
+      ".kkooookk.",
+      ".koyyoork.",
+      "koywoorrrk",
+      "kooooorrrk",
+      "koooorrrpk",
+      "korrrrrppk",
+      ".krrrrppk.",
+      ".kkrpppkk.",
+      "...kkkk..."
+    ],
+    "ball-noisy": [
+      "...kkkk...",
+      ".kkooookk.",
+      ".koyrorok.",
+      "koywoorprk",
+      "korooyrrrk",
+      "kooporrypk",
+      "koryrrrppk",
+      ".krrorppk.",
+      ".kkrpppkk.",
+      "...kkkk..."
+    ],
+    "ball-no-contrast": [
+      "...kkkk...",
+      ".kkrrrrkk.",
+      ".krrrrRRk.",
+      "krrrrrRRRk",
+      "krrrrRRRRk",
+      "krrrRRRRRk",
+      "krrRRRRRRk",
+      ".kRRRRRRk.",
+      ".kkRRRRkk.",
+      "...kkkk..."
+    ]
+  }
+}
