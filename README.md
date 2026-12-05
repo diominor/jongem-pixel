@@ -170,6 +170,13 @@ frameAt(hopFrames, seconds, 8);            // 초당 8프레임 애니메이션�
 
 ![슬라임 점프 프레임](docs/img/slime-hop.png)
 
+## 게임에 붙일 때
+
+- 배율은 정수로, 한 화면의 모든 스프라이트에 같은 값을 씁니다.
+- 캔버스 자체가 CSS로 늘어나는 게임(예: 540×960 무대를 화면에 맞춰 줄이는 JonGem 셸)에서는 브라우저가 한 번 더 보간합니다. 캔버스에 `image-rendering: pixelated`를 주면 가장자리가 또렷해집니다.
+- `flipX`, `recolor`, `outline`의 결과는 한 번 만들어 두고 씁니다. 매 프레임 새로 만들면 캐시가 듣지 않습니다.
+- 그리기는 그리기 계층에만 둡니다. 규칙과 충돌 판정은 스프라이트를 읽지 않습니다.
+
 ## 에이전트 스킬
 
 Claude Code에서는 [jongem-skills](https://github.com/diominor/jongem-skills) 마켓플레이스로 설치합니다.

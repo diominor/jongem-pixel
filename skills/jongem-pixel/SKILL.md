@@ -107,6 +107,7 @@ drawSprite(ctx, coin, x, y, 4);
 ```
 
 - Scale is a whole number, the same for every sprite in the scene.
+- If the game's canvas is stretched by CSS to fit the screen (a letterboxed stage), add `image-rendering: pixelated` to the canvas style, or the browser blurs the edges.
 - `flipX(sprite)` faces the other way. `recolor(sprite, { '#b13e53': '#3b5dc9' })` makes a variant. Build these once, not every frame.
 - `frameAt(frames, seconds, 8)` picks an animation frame.
 - Drawing goes in the draw layer. Rules and hit boxes do not read the sprite.
